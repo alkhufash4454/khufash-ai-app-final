@@ -1,0 +1,40 @@
+Act as an Expert Flutter Developer and Mobile Architect. Your task is to build and directly deploy a complete, production-ready Android application named "Khufash AI" 🦇. This app must be a full-fledged clone of "SnapTube", operating entirely on the client side (No VPS).
+
+### 1. App Identity & UI/UX 
+- App Name: "Khufash AI"
+- Theme: Modern Dark Mode with Bat-themed aesthetics (deep black/grey with glowing neon green or purple accents).
+- Architecture: Implement a Bottom Navigation Bar with 3 main tabs: Home (WebView & Search), Downloads, and Settings.
+
+### 2. Core SnapTube Features & Capabilities
+- Smart In-App Browser: A WebView that lets users browse supported sites. 
+- Media Detection: A floating download button over the WebView that animates when a playable video/audio link is detected.
+- Quality Selection (Bottom Sheet): When the user taps download, run `YoutubeDL.getInstance().getInfo(url)` to fetch available formats. Display a sleek Bottom Sheet with two tabs:
+  - Video: List available resolutions (e.g., 360p, 720p, 1080p, 4K) with file sizes.
+  - Audio: List available audio formats (e.g., MP3, M4A) with file sizes.
+- Advanced Download Manager: A fully functional download management interface (like SnapTube) showing:
+  - Active Downloads (with real-time progress bars, speed, and pause/resume/cancel controls).
+  - Completed Downloads (separated by Audio and Video categories).
+- Local Database: Use SQLite or Hive to persist download history so it remains after the app is closed.
+
+### 3. Engine & Integrations (Crucial)
+- Integrate `youtubedl-android` for the core downloading engine.
+- Integrate the `youtubedl-android` FFmpeg extension. This is strictly required to:
+  1. Extract pure audio (MP3) from videos.
+  2. Merge separate video and audio streams for high-quality downloads (1080p and above).
+- Background Downloading: Implement background isolation or use a service so downloads continue even if the user minimizes the app.
+
+### 4. Automated GitHub Deployment via Token
+Once the entire Flutter project (including UI, State Management, FFmpeg logic, and Downloads Manager) is generated and error-free:
+Please pause and ask me to provide my:
+1. GitHub Username
+2. GitHub Personal Access Token (PAT)
+
+Once provided, execute these shell commands to push the project:
+git init
+git add .
+git commit -m "Complete Khufash AI App: SnapTube clone with Downloader Manager and Quality Picker"
+git branch -M main
+git remote add origin https://<MY_TOKEN>@github.com/<MY_USERNAME>/khufash-ai.git
+git push -u origin main
+
+Ensure the code is robust, well-commented, handles permissions properly, and has zero Gradle errors.
